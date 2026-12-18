@@ -8,7 +8,6 @@ public class StringOperations {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter String : ");
         String str = sc.nextLine();
-        System.out.println(obj.removeSpecial(str));
         System.out.println("Lower case            :"+obj.toLowerCase(str));
         System.out.println("After removing digits : "+obj.removeDigit(str));
         System.out.println("After removing spaces : "+obj.removeSpace(str));
@@ -17,9 +16,30 @@ public class StringOperations {
         System.out.println("Reverse String        : "+obj.revString(str));
         obj.palindrome("Level");
         obj.anagram("Eleven plus two","Twelve plus one");
+        obj.pangram("Pack my box with five dozen liquor jugs");
     }
 
+    public void pangram(String str){
+        str = toLowerCase(str);
+        str = removeDigit(str);
+        str = removeSpace(str);
+        str = removeSpecial(str);
+        char[] chaarr = str.toCharArray();
+        Arrays.sort(chaarr);
+        String s = new String(chaarr);
+        String ana = "";
 
+        for (int j = 'a'; j <'z' ; j++) {
+            if (s.indexOf(j) == -1){
+                System.err.println("Sorry Its not pangram.");
+                return;
+            }
+
+        }
+        System.out.println("Its pangram .");
+    }
+
+    
     public void anagram(String str,String str2){
         str=toLowerCase(str);
         str=removeDigit(str);
